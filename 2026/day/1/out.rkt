@@ -1,5 +1,7 @@
 #lang racket
 
+(require advent-of-code/input)
+
 (define (my-length lst)
   (cond
     [(empty? lst) 0]
