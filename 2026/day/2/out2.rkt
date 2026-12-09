@@ -4,11 +4,6 @@
 (require advent-of-code/meta)
 (require advent-of-code/answer)
 
-
-(define waypoints (apply string-append
-                         (for/list ([a (string-length aoc-input)])
-                           "roygbv")))
-
 (define furthest '("r" "v" "b" "g" "y" "o"))
 
 (define aoc-input (apply string-append
@@ -23,6 +18,11 @@
                         (find-session) 2026 2) "\n"))))
                     <
                     #:key (lambda (x) (index-of furthest x)))))
+
+(define waypoints (apply string-append
+                         (for/list ([a (string-length aoc-input)])
+                           "roygbv")))
+
 
 (define aoc-output
   (for/fold ([sum 0])
