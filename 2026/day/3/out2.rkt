@@ -15,81 +15,46 @@
    (remove* (list #\newline)
             (string->list a)))
 
-
 (define aoc-input (fetch-aoc-input (find-session) 2026 3))
 
-(define (points a) (indexes-of a #\#))
+(define (d x1 x2)
+    (cons (+ (- (cdr x2) (cdr x1)) (car x1))
+          (+ (- (car x1) (car x2)) (cdr x1))))
 
-(define (squares grid)
-  (define str (listrn grid))
-  (define grit (points str))
-  (define sl (sqrt (length str)))
-  (for*/fold
-          ([sum 0])
-          ([a grit]
-           [b grit]
-           #:when (and
-                   (< a b)
-                   ))
-    
-    (define dist (- b a))
-    (define y1 (* sl
-                  (- dist
-                     (* (quotient dist sl) sl))))
-    
-    (when
-        (and
-         (and
-          (member y1 grit)
-          (member (+ y1 dist) grit))
-         (and
-          (> y1 b)
-          (> y1 a)
-          ))
-      (set! sum (+ sum 1))
-      (display (list a b y1 (+ y1 dist)))
-      (display "\n")
-      )
-    sum
-    ))
+(define (e x1 x2)
+    (cons (+ (- (cdr x2) (cdr x1)) (car x2))
+          (+ (- (car x1) (car x2)) (cdr x2))))
 
-(define ex "
-#..#..#
-.......
-.......
-#..#..#
-.......
-.......
-#..#..#")
+(define (f b a)
+  (cons (abs (- (car b) (car a)))
+        (abs (- (cdr a) (cdr b)))))
 
-(define ex2 "
-....#..
-.......
-#......
-.......
-......#
-.......
-..#....")
+(define (squares2 a)
+  (define grid (mat-indexes-of a #\#))
+  (remove-duplicates
+   ;; (sort
+    (for*/list ([x1 grid]
+                [x2 grid]
+                #:do [(define x3 (d x1 x2))
+                      (define x4 (e x1 x2))]
+                #:when (and
+                        (member x3 grid)
+                        (member x4 grid))
+                #:when (< (car x1) (car x2))
+                ;; #:when (and
+                ;;         (eq? (car (f x3 x2)) (cdr (f x4 x1)))
+                ;;         (eq? (cdr (f x3 x2)) (car (f x4 x1))))
+                )
+      
+      (sort
+       (sort
+        (list x1 x2 x3 x4)
+        #:key car <)
+       #:key cdr <))
+    ;; #:key caar <)
+   ))
 
-(define ex3 "
-..#....
-....#..
-.#....#
-...#...
-#....#.
-..#....
-....#..")
-
-;; (define (squares2 a)
-;;   (define grid (mat-indexes-of a #\#))
-;;   (define (d x1 x2)(- (cdr x2) (cdr x1))
-;;     (cons (+ (- (cdr x2) (cdr x1)) (car x1))
-;;           (+ (- (car x1) (car x2)) (cdr x1))))
-;;   (define (e x1 x2)
-;;     (cons ()))
-;;   (for/list ([b grid])
-;;     (for/list ([c grid])
-;;       )))
-
-;; (aoc-submit (find-session) 2026 3 2 (squares aoc-input))
-
+;; (aoc-submit (find-session) 2026 3 2
+;;             (length (squares2 aoc-input))
+;;             )
+2467
