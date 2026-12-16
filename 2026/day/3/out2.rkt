@@ -20,9 +20,6 @@
 
 (define (points a) (indexes-of a #\#))
 
-(define (squares2 grid)
-  )
-
 (define (squares grid)
   (define str (listrn grid))
   (define grit (points str))
@@ -83,16 +80,16 @@
 ..#....
 ....#..")
 
-(define (squares2 a)
-  (define grid (mat-indexes-of a #\#))
-  (define (d x1 x2)(- (cdr x2) (cdr x1))
-    (cons (+ (- (cdr x2) (cdr x1)) (car x1))
-          (+ (- (car x1) (car x2)) (cdr x1))))
-  (define (e x1 x2)
-    (cons ()))
-  (for/list ([b grid])
-    (for/list ([c grid])
-      )))
+;; (define (squares2 a)
+;;   (define grid (mat-indexes-of a #\#))
+;;   (define (d x1 x2)(- (cdr x2) (cdr x1))
+;;     (cons (+ (- (cdr x2) (cdr x1)) (car x1))
+;;           (+ (- (car x1) (car x2)) (cdr x1))))
+;;   (define (e x1 x2)
+;;     (cons ()))
+;;   (for/list ([b grid])
+;;     (for/list ([c grid])
+;;       )))
 
-(aoc-submit (find-session) 2026 3 2 (squares aoc-input))
+;; (aoc-submit (find-session) 2026 3 2 (squares aoc-input))
 
